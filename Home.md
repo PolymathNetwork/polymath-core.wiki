@@ -57,6 +57,8 @@ function getTitle() public view returns(string);
 function getInstructions() public view returns (string);
 ```
 
+These should return human readable constants for the given module.
+
 ### Cost
 
 Each module can have an associated charge in POLY that is levied by the module factory, and paid by the `SecurityToken` in order to attach the module to a security token.
@@ -77,11 +79,47 @@ In order to create a module, and attach it to a `SecurityToken`, the module fact
 
 The initialisation arguments are provided as a generic `bytes _data`. This data defines both the initialisation function in the newly created module, and the arguments to this function. As an example, an STO module may have an initialisation function `configure`, which takes a `uint256 _startTime` parameter. In this instance, the first part of `_data` is the function signature (e.g. `bytes4(keccak256("configure(uint256)"))`) and this is then followed by the `_startTime` value.
 
+As an example, using the CappedSTOFactory, the deploy function is:  
+```
+    function deploy(bytes _data) external returns(address) {
+        require(polyToken.transferFrom(msg.sender, owner, getCost()));
+        //Check valid bytes - can only call module init function
+        CappedSTO cappedSTO = new CappedSTO(msg.sender);
+        //Checks that _data is valid (not calling anything it shouldn't)
+        require(getSig(_data) == cappedSTO.getInitFunction());
+        require(address(cappedSTO).call(_data));
+        return address(cappedSTO);
+    }
+```
+
 The module factory should use the `getSig` function to check that the provided `_data` matches the named initialisation function and signature before using the low-level `call` method to call it.
+
+In addition to creating the new module, the `deploy` function should also transfer any POLY fee required to deploy the module to the Module Factory owner. This is done via a call:  
+`require(polyToken.transferFrom(msg.sender, owner, getCost()));`
+
+## Ownership
+
+The `IModuleFactory.sol` contract inherits from the OpenZeppelin `Ownable.sol` contract. The owner of the Module Factory will be the address that receives any POLY paid by the Security Token issuer to deploy or use the associated Module.
+
+## Module Factory Constructor
+
+`IModuleFactory.sol` defines a simple constructor which should be called as part of the constructor of any implementing Module Factory. The only argument is the address of the POLY token, which is `0x9992eC3cF6A55b00978cdDF2b27BC6882d88D1eC`.
+
+## Registering Modules
+
+Once you have deployed your new Module Factory contract, you can register it in the ModuleRegistry so that it can be attached to Security Tokens.
+
+Anyone can register a new module to the `ModuleRegistry` by calling:  
+`function registerModule(address _moduleFactory) external returns(bool)`  
+and passing the address of the Module Factory.
+
+Although any module can be registered in the Module Registry, only Polymath verified modules are available for general use by all Security Tokens. Non-verified modules can only be used by Security Tokens with the same owner as the Module Factory, allowing issuers to create their own bespoke modules for their own use, without going through the Polymath verification process.
+
+If you have a module you would like to be verified, please contact Polymath for detail requirements (e.g. audit, code review) to be verified.
 
 ## Adding Modules
 
-A module is added to a `SecurityToken` by calling the function:  
+Once a module has been registered, it can be added to a `SecurityToken` by calling the function:  
 
 ```
     function addModule(
