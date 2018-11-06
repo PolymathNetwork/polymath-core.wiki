@@ -1,4 +1,3 @@
-# CLI Documentation Tutorial
 
 The following documentation is to help people work through using the CLI. This specific document is mainly targeted at technical issuers to make it easier for them to clone the repository, get the CLI running locally and to be able to easily work all the details of the issuance.
 
