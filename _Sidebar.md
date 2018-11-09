@@ -1,3 +1,5 @@
+[Main Polymath Wiki](https://github.com/PolymathNetwork/polymath-core/wiki/Main-Polymath-Wiki)
+
 **CLI Documentation**
 
 - [Prerequisite Instructions + Deploy and setup the Polymath Contracts](https://github.com/PolymathNetwork/polymath-core/wiki/1.-Prerequisite-Instructions---Deploy-and-setup-the-Polymath-Contracts)
