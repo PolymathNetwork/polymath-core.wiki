@@ -1,5 +1,3 @@
-**Welcome to the polymath-core wiki!**
-
 # Polymath Protocol
 
 ## ST20 standard (interfaces/IST20.sol)
