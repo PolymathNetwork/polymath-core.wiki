@@ -1,6 +1,8 @@
-# Polymath Protocol
+# Welcome to the Polymath Core Wiki
 
-## ST20 standard (interfaces/IST20.sol)
+# The Polymath Protocol
+
+### ST20 standard (interfaces/IST20.sol)
 
 The ST20 interface builds on top of the ERC20 standard to provide a new standard for security tokens. It provides one additional method, which can be used on-chain for other contracts to check whether a specific token `transfer` (or `transferFrom`) transaction is allowed:  
 
@@ -16,7 +18,7 @@ The standard also requires every token to implement a `mint` function that is us
 
 `function mint(address _investor, uint256 _amount) public returns (bool success);`
 
-## SecurityToken (contracts/tokens/SecurityToken.sol)
+### SecurityToken (contracts/tokens/SecurityToken.sol)
 
 This is the first Polymath implementation of an ST20 token. It fulfils the ST20 standard, and provides some additional functionality on top of this standard.
 
@@ -24,7 +26,7 @@ This contract allows delegation of certain types of functionality (permissions, 
 
 Future versions of `SecurityToken` will provide other types of module functionality (e.g. governance, dividends, reporting) in a similar fashion.
 
-## Modules
+### Modules
 
 A module is a contract that encapsulates a self-contained piece of functionality related to a Polymath security token.
 
@@ -97,7 +99,7 @@ The module factory should use the `getSig` function to check that the provided `
 In addition to creating the new module, the `deploy` function should also transfer any POLY fee required to deploy the module to the Module Factory owner. This is done via a call:  
 `require(polyToken.transferFrom(msg.sender, owner, getCost()));`
 
-## Ownership
+### Ownership
 
 The `IModuleFactory.sol` contract inherits from the OpenZeppelin `Ownable.sol` contract. The owner of the Module Factory will be the address that receives any POLY paid by the Security Token issuer to deploy or use the associated Module.
 
@@ -105,7 +107,7 @@ The `IModuleFactory.sol` contract inherits from the OpenZeppelin `Ownable.sol` c
 
 `IModuleFactory.sol` defines a simple constructor which should be called as part of the constructor of any implementing Module Factory. The only argument is the address of the POLY token, which is `0x9992eC3cF6A55b00978cdDF2b27BC6882d88D1eC`.
 
-## Registering Modules
+### Registering Modules
 
 Once you have deployed your new Module Factory contract, you can register it in the ModuleRegistry so that it can be attached to Security Tokens.
 
@@ -117,7 +119,7 @@ Although any module can be registered in the Module Registry, only Polymath veri
 
 If you have a module you would like to be verified, please contact Polymath for detail requirements (e.g. audit, code review) to be verified.
 
-## Adding Modules
+### Adding Modules
 
 Once a module has been registered, it can be added to a `SecurityToken` by calling the function:  
 
