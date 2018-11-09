@@ -1,11 +1,11 @@
 [Main Polymath Wiki](https://github.com/PolymathNetwork/polymath-core/wiki/Main-Polymath-Wiki)
 
-**CLI Documentation**
+**CLI Installation**
 
 - [Prerequisite Instructions + Deploy and setup the Polymath Contracts](https://github.com/PolymathNetwork/polymath-core/wiki/1.-Prerequisite-Instructions---Deploy-and-setup-the-Polymath-Contracts)
 - [Launching the CLI on Ganache](https://github.com/PolymathNetwork/polymath-core/wiki/2.-Launching-the-CLI-on-Ganache)
 
-**CLI Features / Modules**
+**Running the CLI Features and Modules**
 
 - [How to Use the POLY Faucet](https://github.com/PolymathNetwork/polymath-core/wiki/4.-How-to-Use-the-POLY-Faucet)
 - [St 20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/5.-St-20-Generator)
