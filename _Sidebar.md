@@ -12,7 +12,7 @@
 - [Whitelisting Your Investors](https://github.com/PolymathNetwork/polymath-core/wiki/6.-Whitelisting-Your-Investors)
 - [How to Use the Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
 - [The Module Manager Feature](https://github.com/PolymathNetwork/polymath-core/wiki/The-Module-Manager)
-- [The Multi Mint Feature](https://github.com/PolymathNetwork/polymath-core/wiki/9.-The-Multi-Mint-Feature)
+- [The Multi Mint Feature](https://github.com/PolymathNetwork/polymath-core/wiki/The-Multi-Mint-Feature)
 - [Transfer Feature](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
 - [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/11.-Transfer-Ownership)
 - [Dividends Manager](https://github.com/PolymathNetwork/polymath-core/wiki/12.-Dividends-Manager)
