@@ -14,7 +14,7 @@ To Start, Run:
 $ node CLI/polymath-cli mi <token symbol> 
 ```
 
-Scenario Walkthrough Example: 
+**Example:**
 ```
 polymath-core charlesst.louis$ node CLI/polymath-cli mi LFV
 ```
@@ -36,7 +36,8 @@ Token deployed at address 0xE447e88c37017550a9f85511cDaAEbC9529e845b.
 
 ****************************************************************************************
 ```
-Troubleshooting / FAQs
+
+**Troubleshooting / FAQs**
 
 -Typical batch sizes will be 75. 
 -Must be in CSV format
