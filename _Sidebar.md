@@ -11,7 +11,7 @@
 - [St 20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/5.-St-20-Generator)
 - [Whitelisting Your Investors](https://github.com/PolymathNetwork/polymath-core/wiki/6.-Whitelisting-Your-Investors)
 - [How to Use the Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
-- [The Module Manager Feature (WIP)](https://github.com/PolymathNetwork/polymath-core/wiki/8.-The-Module-Manager-Feature-(WIP))
+- [The Module Manager Feature](https://github.com/PolymathNetwork/polymath-core/wiki/8.-The-Module-Manager-Feature-(WIP))
 - [The Multi Mint Feature](https://github.com/PolymathNetwork/polymath-core/wiki/9.-The-Multi-Mint-Feature)
 - [Transfer Feature](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
 - [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/11.-Transfer-Ownership)
