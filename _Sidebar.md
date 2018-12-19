@@ -2,7 +2,7 @@
 
 **CLI Installation**
 
-- [Prerequisite Instructions + Deploy and setup the Polymath Contracts](https://github.com/PolymathNetwork/polymath-core/wiki/1.-Prerequisite-Instructions---Deploy-and-setup-the-Polymath-Contracts)
+- [Prerequisite Instructions + Deploy and setup the Polymath Contracts (https://github.com/PolymathNetwork/polymath-core/wiki/1.-Prerequisite-Instructions)
 - [Launching the CLI on Ganache](https://github.com/PolymathNetwork/polymath-core/wiki/2.-Launching-the-CLI-on-Ganache)
 
 **Running the CLI Features and Modules**
