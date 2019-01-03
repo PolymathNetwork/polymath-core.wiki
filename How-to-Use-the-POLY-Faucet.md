@@ -23,9 +23,9 @@ Example Output:
 Welcome to the POLY Faucet.
 ***************************
 
-Issuer Account: 0x23f95b881149018E3240A6c98d4Ec3A111aDc5DF
+Issuer Account: 0x02d502D968d3dBa68A9Db31B656fb0201dD0151f
 
-Hello user, your current balance is  '99500 POLY'     
+Hello user, your current balance is  '1000000 POLY'     
 ```
 
 **Note**: Above you can see that the account had already been funded with a large POLY balance
@@ -44,27 +44,25 @@ As seen above, you simply select the option you want for funding by choosing one
 
 Example Scenario: 
 ```
-What do you want to do? [1...7 / 0]: 6
-Selected: As many POLY as you want
-
-Enter beneficiary of transfer ('0x23f95b881149018E3240A6c98d4Ec3A111aDc5DF'): 
-Enter the no. of POLY Tokens: 1000000000
+What do you want to do? [1...7 / 0]: **5**
+Selected: 100.5K POLY for Ticker + Token + USDTieredSTO
+Enter beneficiary of 100.5K POLY ('0x02d502D968d3dBa68A9Db31B656fb0201dD0151f'): 0x02d502D968d3dBa68A9Db31B656fb0201dD0151f
 ```
-**Above, we selected a custom amount of Poly that I wanted**
+**Above, we selected a 100.5 k POLY**
 
 Example Output: 
 ```
----- Transaction executed: getTokens - Gas limit provided: 43381 ----
+---- Transaction executed: getTokens - Gas limit provided: 44239 ----
 
   Your transaction is being processed. Please wait...
-  TxHash: 0x762119aeefd2e2038357e598476a95b0a34eca5b9e67b150b2a283de36398357
+  TxHash: 0x1280112b75c723142d73c07c7dc3713f33f85e50b4d4d92fca0b694469e2d90f
 
   Congratulations! The transaction was successfully completed.
-  Gas used: 36151 - Gas spent: 0.00180755 Ether
+  Gas used: 36866 - Gas spent: 0.0018433 Ether
   Review it on Etherscan.
-  TxHash: 0x762119aeefd2e2038357e598476a95b0a34eca5b9e67b150b2a283de36398357
+  TxHash: 0x1280112b75c723142d73c07c7dc3713f33f85e50b4d4d92fca0b694469e2d90f
 
-Congratulations! balance of 0x23f95b881149018E3240A6c98d4Ec3A111aDc5DF address is 1000099500 POLY
+Congratulations! balance of 0x02d502D968d3dBa68A9Db31B656fb0201dD0151f address is 1100500 POLY
 ```
 
 Above, the account was just funded more POLY and I can now go about registering a ticket, setting my STO up, etc...
