@@ -44,7 +44,7 @@ As seen above, you simply select the option you want for funding by choosing one
 
 Example Scenario: 
 ```
-What do you want to do? [1...7 / 0]: **5**
+What do you want to do? [1...7 / 0]: 5
 Selected: 100.5K POLY for Ticker + Token + USDTieredSTO
 Enter beneficiary of 100.5K POLY ('0x02d502D968d3dBa68A9Db31B656fb0201dD0151f'): 0x02d502D968d3dBa68A9Db31B656fb0201dD0151f
 ```
