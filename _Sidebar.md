@@ -10,7 +10,6 @@
 
 - [How to Use the POLY Faucet](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-POLY-Faucet)
 - [St 20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/5.-St-20-Generator)
-- [Whitelisting Your Investors](https://github.com/PolymathNetwork/polymath-core/wiki/6.-Whitelisting-Your-Investors)
 - [How to Use the Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
 - [The Module Manager Feature](https://github.com/PolymathNetwork/polymath-core/wiki/The-Module-Manager)
 - [The Multi Mint Feature](https://github.com/PolymathNetwork/polymath-core/wiki/The-Multi-Mint-Feature)
