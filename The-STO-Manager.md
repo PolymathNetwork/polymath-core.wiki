@@ -1,5 +1,5 @@
 ## Summary
-This CLI feature allows issuers manage and/or set up their STO detials for their raise.
+This CLI feature is a Wizard-like script that will guide technical users in the creation/management of an STO.
 
 ## How it works (High Level Overview)
 1. Select or Manually Enter the Security token you are working with 
