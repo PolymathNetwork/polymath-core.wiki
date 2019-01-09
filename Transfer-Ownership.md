@@ -1,9 +1,5 @@
 **Summary:**
-This CLI feature allows investors to manage their participation in any STO they have been whitelisted for.
-
-**How it works (High-Level Overview):**
-
-- Allows Transfers of Ownership of an own contract to another account
+- This CLI feature allows Transfers of Ownership of an own contract to another account
 
 ## How to Use this CLI Feature (Instructions):
 
