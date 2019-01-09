@@ -1,4 +1,18 @@
+## Summary
+- This CLI feature allows issuers to manage their security token detials.
 
+## How it works
+
+This feature command allows you to modify the following: 
+1. Update token details
+2. Freeze transfers
+3. Create a checkpoint
+4. List investors
+5. Mint tokens
+6. Manage modules
+7. Withdraw tokens from contract
+
+## How to Use this CLI Feature (Instructions):
 
 Example Walkthrough: 
 ```
