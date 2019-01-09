@@ -8,11 +8,9 @@ Wizard-like script that will guide technical users in the creation and deploymen
 1. Token Creation - Ticker Symbol Registration 
 2. Choose if you want to transfer the ownership of the token
 3. Enter the name for your new token
-4. Select the Token divisibility type
-5. Token Creation - Token Minting for Issuer (ie: How many tokens do you plan to mint for the wallet you entered?)
-6. Choose Token Creation - STO Configuration (type of STO you wish to hold)
-7. Enter what tokens you accept (POLY, ETH, Stable) from investors during your STO
-8. Enter the Start and End time you want for your STO raise
+4. Enter off-chain details of the token (enter a URL with the details)
+5. Select the Token divisibility type
+
 
 ## How to Use this CLI Feature (Instructions):
 
