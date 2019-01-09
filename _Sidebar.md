@@ -15,7 +15,7 @@
 - [The Multi Mint Feature](https://github.com/PolymathNetwork/polymath-core/wiki/The-Multi-Mint-Feature)
 - [Transfer Feature](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
 - [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/11.-Transfer-Ownership)
-- [Dividends Manager](https://github.com/PolymathNetwork/polymath-core/wiki/12.-Dividends-Manager)
+- [Dividends Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Dividends-Manager)
 - [Transfer Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Manager)
 - [Contract Manager](https://github.com/PolymathNetwork/polymath-core/wiki/14.-Contract-Manager)
 - [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
