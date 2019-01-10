@@ -19,6 +19,4 @@
 - [Transfer Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Manager)
 - [Contract Manager](https://github.com/PolymathNetwork/polymath-core/wiki/14.-Contract-Manager)
 - [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
-- [Accredited Investors](https://github.com/PolymathNetwork/polymath-core/wiki/15.-Adding-Accredited-Investors)
-- [Non Accredit Limit](https://github.com/PolymathNetwork/polymath-core/wiki/16.-Non-Accredited-Limit)
 - [Time Travel for Contract Testing](https://github.com/PolymathNetwork/polymath-core/wiki/Time-Travel-(Contract-Testing))
