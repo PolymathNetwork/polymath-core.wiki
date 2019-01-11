@@ -422,7 +422,7 @@ Only STO and TM modules can be paused/unpaused
 ```
 Here you can see that only the STO and Transfer Manager modules can be paused. 
 
-```
+
 **Archiving a module**
 ```
 Selected: Archive a module
