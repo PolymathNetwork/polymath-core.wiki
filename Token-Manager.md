@@ -233,6 +233,8 @@ STO Modules:
 
 ```
 - [4] List investors
+
+Note: Investors that have been whitelisted for the STO will be put in list form. If there is no one whitelisted, it will return "There are no investors yet"(as depicted below). 
 ```
 Selected: List investors
 
@@ -314,18 +316,17 @@ Is the investor a restricted investor? [y/n]: n
 Transfer Manager Modules:
 - GeneralTransferManager is unarchived at 0xb0E3F9D978A0E52639f3691821138Bd5E1FAb6A4
 
-[1] Update token details
-[2] Freeze transfers
-[3] Create a checkpoint
-[4] List investors
-[5] Mint tokens
-[6] Manage modules
-[7] Withdraw tokens from contract
-[0] Exit
+[1] Modify whitelist
+[2] Mint tokens to a single address
+[3] Mint tokens to multiple addresses from CSV
+[0] Return
 
 What do you want to do? [1, 2, 3, 0]: 2
+
 Selected: Mint tokens to a single address
+
 Investor should be previously whitelisted.
+
 Enter the address to receive the tokens: 0xddf2da2bc5a45d21e7b136f08eeadd08fcf5a27e
 Enter the amount of tokens to mint: 100
 ---- Transaction executed: mint - Gas limit provided: 224675 ----
@@ -361,24 +362,24 @@ Enter the amount of tokens to mint: 100
   
 Transfer Manager Modules:
 - GeneralTransferManager is unarchived at 0xb0E3F9D978A0E52639f3691821138Bd5E1FAb6A4
-[1] Update token details
-[2] Freeze transfers
-[3] Create a checkpoint
-[4] List investors
-[5] Mint tokens
-[6] Manage modules
-[7] Withdraw tokens from contract
-[0] Exit
+
+[1] Modify whitelist
+[2] Mint tokens to a single address
+[3] Mint tokens to multiple addresses from CSV
+[0] Return
 
 Selected: Mint tokens to multiple addresses from CSV
+
 Investors should be previously whitelisted.
+
 Enter the path for csv data file (/Users/charlesst.louis/Desktop/polymath-core/CLI/commands/../data/ST/multi_mint_data.csv): *Enter CSV directory file here*
+
 Enter the max number of records per transaction or batch size (75): *Enter max number of records/tx or desired batch size*
 
 ```
 - [6] Manage modules
 
-**Note:** Permission Manager, Dividends and Brun Modules are not yet available**
+**Note:** Permission Manager, Dividends and Burn Modules are not yet available for the user to test**
 
 ```
 Selected: Manage modules
@@ -535,5 +536,7 @@ Selected: Change module budget
 
 - [7] Withdraw tokens from contract
 ```
-ADD
+...TO be added 
 ```
+## Troubleshooting / FAQs
+n/a
