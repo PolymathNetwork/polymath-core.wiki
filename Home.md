@@ -56,7 +56,7 @@ Control transfers settings between investors
 
 Manage the contracts you are using for your STO
 
-### [Security Token Registry Migrator]()*****
+### [Security Token Registry Migrator(WIP)]()
 
 Manage migrations for the security token registry 
 
