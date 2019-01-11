@@ -8,71 +8,71 @@ The Polymath CLI allows for users (investors/issuers) to walk themselves through
 
 You can easily navigate through it with the sidebar directory in order to run the CLI and set up and test the following: 
 
-1. [Prerequisite Instructions / How to deploy and setup the Polymath contracts](https://github.com/PolymathNetwork/polymath-core/wiki/Prerequisite-Instructions-for-Deploying-and-Setting-Up-the-Polymath-Contracts)
+### [Prerequisite Instructions / How to deploy and setup the Polymath contracts](https://github.com/PolymathNetwork/polymath-core/wiki/Prerequisite-Instructions-for-Deploying-and-Setting-Up-the-Polymath-Contracts)
 
 Everything you need to get the CLI up and running.
 
-2. [CLI Commands](https://github.com/PolymathNetwork/polymath-core/wiki/CLI-Commands-for-Polymath-core)
+### [CLI Commands](https://github.com/PolymathNetwork/polymath-core/wiki/CLI-Commands-for-Polymath-core)
 
 All of the CLI commands that you can run through and test.
 
-3. [The ST20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/ST20-Generator)
+### [The ST20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/ST20-Generator)
 
 Guides technical users through the creation and deployment of an ST-20 token
 
-4. [STO Manager](https://github.com/PolymathNetwork/polymath-core/wiki/The-STO-Manager)
+### [STO Manager](https://github.com/PolymathNetwork/polymath-core/wiki/The-STO-Manager)
 
 Guides technical users in the creation of an STO
 
-5. [The Faucet](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-POLY-Faucet)
+### [The Faucet](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-POLY-Faucet)
 
 This is the POLY faucet for local private netwtorks.
 
-6. [Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
+### [Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
 
 The investor portal allows investors to participate in any STO they have been whitelisted for.
 
-7. [The Token Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Token-Manager)
+### [The Token Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Token-Manager)
 
 Manage your Security Tokens, mint tokens, add modules and change configurations
 
-8. [Transfer](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
+### [Transfer](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
 
 Transfer allows users to transfer Security tokens to another accounts
 
-9. [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Ownership)
+### [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Ownership)
 
 Transfer Ownership allows for the transfer of an own contract to another account
 
-10. [Dividends Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Dividends-Manager)
+### [Dividends Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Dividends-Manager)
 
 Manage the issuance of dividends to your investors 
 
-11. [Transfer Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Manager)
+### [Transfer Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Manager)
 
 Control transfers settings between investors
 
-12. [Contract Manager](https://github.com/PolymathNetwork/polymath-core/wiki/14.-Contract-Manager)
+### [Contract Manager](https://github.com/PolymathNetwork/polymath-core/wiki/14.-Contract-Manager)
 
 Manage the contracts you are using for your STO
 
-13. [Security Token Registry Migrator]()*****
+### [Security Token Registry Migrator]()*****
 
 Manage migrations for the security token registry 
 
-14. [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
+### [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
 
 Grants/revoke permissions for investors/issuers accounts
 
-15. [Time Travel](https://github.com/PolymathNetwork/polymath-core/wiki/Time-Travel-(Contract-Testing))
+### [Time Travel](https://github.com/PolymathNetwork/polymath-core/wiki/Time-Travel-(Contract-Testing))
 
 Increases time on EVM according to given value allowing the tester to travel to the future and test out the Polymath contracts.
 
-# Style Guide
+## Style Guide
 
 The polymath-core repo follows the [Solidity style guide](http://solidity.readthedocs.io/en/develop/style-guide.html).
 
-# Links to Reference
+## Links to Reference
 
 - [Polymath Website](https://polymath.network)
 - [Polymath Developer Portal](http://developers.polymath.network)
