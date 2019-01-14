@@ -2,7 +2,7 @@
 
 Before running the CLI and testing out the contracts from the perspective of the issuer/investor, please make sure to reference and understand [How Polymath Works](https://github.com/PolymathNetwork/polymath-core/blob/master/README.md)
 
-## Polymath Walkthrough in the CLI: 
+## Polymath: Walking through the CLI 
 
 The Polymath CLI allows for users (investors/issuers) to walk themselves through all the details and processes of an STO.
 
