@@ -1,4 +1,4 @@
-[Main Polymath Wiki](https://github.com/PolymathNetwork/polymath-core/wiki/Main-Polymath-Wiki)
+[Main Polymath Wiki](https://github.com/PolymathNetwork/polymath-core/wiki)
 
 **CLI Installation**
 
