@@ -56,10 +56,6 @@ Control transfers settings between investors
 
 Manage the contracts you are using for your STO
 
-### [Security Token Registry Migrator(WIP)]()
-
-Manage migrations for the security token registry 
-
 ### [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
 
 Grants/revoke permissions for investors/issuers accounts
