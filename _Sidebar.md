@@ -10,7 +10,7 @@
 - [How to Use the POLY Faucet](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-POLY-Faucet)
 - [St-20 Generator](https://github.com/PolymathNetwork/polymath-core/wiki/ST20-Generator)
 - [STO Manager](https://github.com/PolymathNetwork/polymath-core/wiki/The-STO-Manager)
-- [How to Use the Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
+- [How to Use the Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-Investor-Portal)
 - [Token Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Token-Manager)
 - [Transfer Feature](https://github.com/PolymathNetwork/polymath-core/wiki/10.-Transfer-Feature)
 - [Transfer Ownership](https://github.com/PolymathNetwork/polymath-core/wiki/Transfer-Ownership)
