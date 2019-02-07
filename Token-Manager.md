@@ -534,9 +534,35 @@ Selected: Change module budget
 (node:91653) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
 ```
 
-- [7] Withdraw tokens from contract
+**Withdraw tokens from contract**
+
+Note: Before withdrawing tokens from the Security Token contract, it requires the prior creation of a Security Token, the whitelisting of the address you are using and the Security Token address and lastly, the minting of tokens to the Security Token contract. Only then can you withdrew those tokens from the Security Token Contract.
+
 ```
-...TO be added 
+[1] Update token details
+[2] Freeze transfers
+[3] Create a checkpoint
+[4] List investors
+[5] Mint tokens
+[6] Manage modules
+[7] Withdraw tokens from contract
+[0] Exit
+
+What do you want to do? [1...7 / 0]: 7
+Selected: Withdraw tokens from contract
+Enter the ERC20 token address (POLY 0xE6FBB9dE6289BD172eA26517634146236292b071): 0xdd13944693F57984B898A060146BbD3E1a6561c8
+Enter the value to withdraw: 1000
+---- Transaction executed: withdrawERC20 - Gas limit provided: 86275 ----
+
+  Your transaction is being processed. Please wait...
+  TxHash: 0xe388da39217bced0ecaaf032304ef28f8c37efc55315a784540f272e659ec863
+
+  Congratulations! The transaction was successfully completed.
+  Gas used: 71896 - Gas spent: 0.0035948 Ether
+  Review it on Etherscan.
+  TxHash: 0xe388da39217bced0ecaaf032304ef28f8c37efc55315a784540f272e659ec863
+
+Withdrawn has been successful!.
 ```
 ## Troubleshooting / FAQs
 n/a
