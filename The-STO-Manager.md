@@ -106,8 +106,7 @@ STO modules attached:
 [0] Exit
 
 ```
-
-**Show existing STO Information **
+**Show existing STO Information**
 
 ```
 Selected: Show existing STO information 
