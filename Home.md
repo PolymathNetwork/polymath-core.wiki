@@ -28,7 +28,7 @@ Guides technical users in the creation of an STO
 
 This is the POLY faucet for local private netwtorks.
 
-### [Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/7.-How-to-Use-the-Investor-Portal)
+### [Investor Portal](https://github.com/PolymathNetwork/polymath-core/wiki/How-to-Use-the-Investor-Portal)
 
 The investor portal allows investors to participate in any STO they have been whitelisted for.
 
