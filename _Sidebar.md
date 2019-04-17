@@ -25,3 +25,4 @@
 - [VolumeRestrictionTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Volume-Restriction-Transfer-Manager)
 - [BlacklistTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Blacklist-Transfer-Manager)
 - [ManualApprovalTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Manual-Approval-Transfer-Manager)
+- [CountTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Count-Transfer-Manager)
