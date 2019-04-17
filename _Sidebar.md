@@ -20,5 +20,5 @@
 - [Permission Manager](https://github.com/PolymathNetwork/polymath-core/wiki/Permission-Manager)
 - [Time Travel for Contract Testing](https://github.com/PolymathNetwork/polymath-core/wiki/Time-Travel-(Contract-Testing))
 
-** Modules **
+**Modules**
 -[LockupTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/lockup-transfer-manager)
