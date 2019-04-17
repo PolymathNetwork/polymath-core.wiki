@@ -21,4 +21,4 @@
 - [Time Travel for Contract Testing](https://github.com/PolymathNetwork/polymath-core/wiki/Time-Travel-(Contract-Testing))
 
 **Modules**
-- [LockupTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/lockup-transfer-manager)
+- [LockupTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Lockup-Transfer-Manager)
