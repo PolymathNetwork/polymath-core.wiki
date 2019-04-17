@@ -22,3 +22,4 @@
 
 **Modules**
 - [LockupTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Lockup-Transfer-Manager)
+- [VolumeRestrictionTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Volume-Restriction-Transfer-Manager)
