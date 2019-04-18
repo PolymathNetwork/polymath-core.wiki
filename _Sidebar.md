@@ -29,3 +29,4 @@
 - [GeneralPermissionManager](https://github.com/PolymathNetwork/polymath-core/wiki/General-Permission-Manager)
 - [PercentageTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Percentage-Transfer-Manager)
 - [GeneralTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/General-Transfer-Manager)
+- [DividendModule](https://github.com/PolymathNetwork/polymath-core/wiki/Dividend-Module)
