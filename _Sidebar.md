@@ -26,3 +26,4 @@
 - [BlacklistTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Blacklist-Transfer-Manager)
 - [ManualApprovalTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Manual-Approval-Transfer-Manager)
 - [CountTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/Count-Transfer-Manager)
+- [GeneralPermissionManager](https://github.com/PolymathNetwork/polymath-core/wiki/General-Permission-Manager)
