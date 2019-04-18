@@ -1,7 +1,6 @@
 # Dividend Checkpoint Module
 
 - **Introduced in:** 1.3.0
-- **Last updated:** 2.0.0
 - **Contract name:** DividendCheckpointModule
 - **Compatible ST Protocol version range:** TBD
 - **Type:** Checkpoint Module
