@@ -31,3 +31,4 @@
 - [GeneralTransferManager](https://github.com/PolymathNetwork/polymath-core/wiki/General-Transfer-Manager)
 - [DividendModule](https://github.com/PolymathNetwork/polymath-core/wiki/Dividend-Module)
 - [VestingEscrowWallet](https://github.com/PolymathNetwork/polymath-core/wiki/Vesting-Escrow-Wallet)
+- [CappedSTO](https://github.com/PolymathNetwork/polymath-core/wiki/Capped-STO)
