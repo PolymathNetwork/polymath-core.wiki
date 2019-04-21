@@ -32,3 +32,4 @@
 - [DividendModule](https://github.com/PolymathNetwork/polymath-core/wiki/Dividend-Module)
 - [VestingEscrowWallet](https://github.com/PolymathNetwork/polymath-core/wiki/Vesting-Escrow-Wallet)
 - [CappedSTO](https://github.com/PolymathNetwork/polymath-core/wiki/Capped-STO)
+- [USDTieredSTO](https://github.com/PolymathNetwork/polymath-core/wiki/USDTiered-STO)
