@@ -40,8 +40,8 @@ The following instructions will allow you to run the CLI on a local test network
 
 14. Starting working with the CLI 
 
-**Note 1:** You can access Ethereum testnets and mainnet via the Infura load-balanced nodes. You have to save your private key to ./privKey file and run CLI command adding --remote-node <network> option. Example:
-`node CLI/polymath-cli <command> --remote-node kovan`
+**Note 1:** You can access Ethereum testnets and mainnet via the Infura load-balanced nodes. You have to save your private key to ./privKey file and run CLI command adding --remote-node <hostUrl> option. Example:
+`node CLI/polymath-cli <command> --remote-node https://mainnet.infura.io/v3/111111111111111111111`
 
 **Note 2:** Parity can be used to run this on a testnet or mainnet. We recommend using Kovan due to gas limits:
 `parity --chain kovan  --rpcapi "eth,net,web3,personal,parity" --unlock [YOUR ACCOUNT] --password $HOME/password.file`
