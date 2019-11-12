@@ -1,9 +1,10 @@
 # Blacklist Transfer Manager (BTM)
-
-- **Introduced in**:  3.0.0
-- **Contract name**: BlacklistTransferManager
-- **Type**: Transfer Manager Module
-- **Compatible Protocol Version**:  3.0.0 - *
+|       |        |
+|-------|--------|
+|**Introduced in**|  3.0.0 |
+|**Contract name**| BlacklistTransferManager |
+|**Type**| Transfer Manager Module |
+|**Compatible Protocol Version**|  ^3.0.0 |
 
 
 ## How it works
@@ -22,13 +23,13 @@ This module does not require any initialization.
 **Summary:** 
 
 - If the module is paused or no blacklist is imposed on the sender, the transfer restrictions are skipped for that specific transfer.
-- The module works by parsing through all the blacklists applied on the sender and returns the invalid transfer if any of the blacklists is currently active.
+- The module works by parsing through all the blacklists applied to the sender and returns the invalid transfer if any of the blacklists is currently active.
 - Transfers are allowed to go through if none of the blacklists applied on the sender are active at that current moment.
 
 
         /** 
          * @param _from Address of the sender
-         * @dev Restrict the blacklist address to transfer tokens 
+         * @dev Restrict the blacklisted address to transfer tokens 
          * if the current time is between the timeframe define for the 
          * blacklist type associated with the _from address
          */
