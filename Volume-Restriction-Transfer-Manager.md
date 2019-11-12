@@ -1,11 +1,13 @@
 # VolumeRestrictionTransferManager
-
-- **Introduced in**: 2.1.0
-- **Contract name**: VolumeRestrictionTM
-- **Type**: Transfer Manager Module
+|       |        |
+|------|-----|
+|**Introduced in**| 3.0.0|
+|**Contract name**| VolumeRestrictionTM.sol|
+|**Compatible Protocol Version** | ^3.0.0 |
+|**Type** | Transfer Manager Module |
 
 ## How it works
-It is used to restrict the maximum volume of tokens being traded by any individual investor in a given period of time and it also restricts maximum transfers that should be across all the token holders associated. An issuer can also exempt any token holders by adding then into the exemption list to make them unaffected by this module.    
+It is used to restrict the maximum volume of tokens being traded by any individual investor in a given period of time and it also restricts maximum transfers that should be across all the token holders associated. An issuer can also exempt any token holders by adding then into the exemption list to make them unaffected by this module.     
 
 ## Key functionalities (as defined in the Smart Contract) 
 
@@ -107,7 +109,7 @@ _**Day 8: Alice tries to sell 4000 tokens**_
 
 ### Fourth Case :-
 
-- It works similar to any one of the first/second/third case. Depends upon which default restriction is active. The only difference between the above three and this is to use different storage variables to store the data.
+- It works similar to any one of the first/second/third case. It depends upon which default restriction is active. The only difference between the above three and this is to use different storage variables to store the data.
 
 
 ## Add Volume restriction
@@ -151,7 +153,7 @@ _**Require checks**_
        /**
         * @notice Use to add the new individual restriction for multiple token holders
         * @param _holders Array of the addresses of the token holders, whom restriction will be implied
-        * @param _allowedTokens Array of the amount of tokens allowed to be traded for a given address.
+        * @param _allowedTokens Array of the number of tokens allowed to be traded for a given address.
         * @param _startTimes Array of Unix timestamps at which restrictions get into effect
         * @param _rollingPeriodInDays Array of the rolling period in days (Minimum value should be 1 day)
         * @param _endTimes Array of Unix timestamps at which restriction effects will get the end.
@@ -217,12 +219,12 @@ _**Require checks**_
 
        /**
         * @notice Use to add the new default restriction for all token holder
-        * @param _allowedTokens Amount of tokens allowed to be traded for all token holder.
+        * @param _allowedTokens Amount of tokens allowed to be traded for all token holders.
         * @param _startTime Unix timestamp at which restriction get into effect
         * @param _rollingPeriodInDays Rolling period in days (Minimum value should be 1 day)
-        * @param _endTime Unix timestamp at which restriction effects will gets end.
+        * @param _endTime Unix timestamp at which restriction effects will get an end.
         * @param _restrictionType Whether it will be `Fixed` (fixed no. of tokens allowed to transact)
-        * or `Percentage` (tokens are calculated as per the totalSupply in the fly).
+        * or `Percentage` (tokens are calculated as per the total supply in the fly).
         */
        function addDefaultRestriction(
            uint256 _allowedTokens,
@@ -239,9 +241,9 @@ _**Require checks**_
 
        /**
         * @notice Use to add the new default daily restriction for all token holder
-        * @param _allowedTokens Amount of tokens allowed to be traded for all token holder.
+        * @param _allowedTokens Amount of tokens allowed to be traded for all token holders.
         * @param _startTime Unix timestamp at which restriction get into effect
-        * @param _endTime Unix timestamp at which restriction effects will gets end.
+        * @param _endTime Unix timestamp at which restriction effects will get an end.
         * @param _restrictionType Whether it will be `Fixed` (fixed no. of tokens allowed to transact)
         * or `Percentage` (tokens are calculated as per the totalSupply in the fly).
         */
@@ -454,8 +456,28 @@ Below function will be used to add/remove the wallet address from the exemption 
 
 ** modification only allowed when the former restriction `startTime` should be greater than the current timestamp.           
 
-* 24hrs span will not be always morning to midnight of a day. It can be afternoon of day to the afternoon of the other day. It always depends on the startTime of the Daily restriction.      
+* 24hrs span will not be always morning to midnight of a day. It can be the afternoon of the day to the afternoon of the other day. It always depends on the start time of the Daily restriction.      
 
+Below internal function is used to mitigate the subtle edge case where user restriction type changes from default to an individual or vice versa.
+    
+     /**
+     * @notice The function is used to check specific edge case where the user restriction type change from
+     * default to an individual or vice versa. It will return true when the last transaction traded by the user
+     * and the current txn timestamp lies on the same day.
+     * NB - Instead of comparing the current day transaction amount, we are comparing the total amount traded
+     * on the lastTradedDayTime that makes the restriction strict. The reason is not the availability of the amount
+     * that transacted on the current day (because of bucket design).
+     */
+    function _isValidAmountAfterRestrictionChanges(
+        bool _isDefault,
+        address _from,
+        uint256 _amount,
+        uint256 _sumOfLastPeriod,
+        uint256 _allowedAmount
+    )
+        internal
+        view
+        returns(bool)
 
 ## Know Issues/bugs
 All batch functions will hit the block gas limits if the array length is greater than 80(approx.).
