@@ -1,20 +1,21 @@
 # Lockup Transfer Manager
-
-- **Introduced in**:  v3.0.0 
-- **Contract name**: Lockup Transfer Manager
-- **Compatible ST Protocol version range**: 3.0.0 - *
-- **Type**: Transfer Manager Module
+|   |   |
+|---|---|
+| **Introduced in**   |  v3.0.0 |
+|**Contract name**  | LockupTransferManager.sol   |
+| **Compatible ST Protocol version range**  | ^3.0.0  |
+|**Type**   |  Transfer Manager Module  |
 
 
 ## How it works
 
-This module is used to limit the volume of tokens to be transacted by the affiliate/investors. That helps in avoiding the material impact on the SecurityToken prices. In other words, it assigns a lockup on the tokens of the affiliates/investor (mainly large amount of percentage of token holders) and only allows them to transact a certain amount of tokens within a given time period. 
+This module is used to limit the volume of tokens to be transacted by the affiliate/investors. That helps in avoiding the material impact on the SecurityToken prices. In other words, it assigns a lockup on the tokens of the affiliates/investors (mainly large amount of percentage of token holders) and only allows them to transact a certain amount of tokens within a given time period. 
 
 ## Key functionalities (as defined in the Smart Contract)
 
 ### Initialization
 
-This module is initialized with no parameters. That means during the creation of this contract there’s no need to call any type of `configure()` function.
+This module is initialized with no parameters. That means during the creation of this contract there’s no need to call any type of configure() function.
 
 ### Using Module
 _**Step -1 : Add the LockupType first by using `addNewLockUpType()` with following parameters**_
