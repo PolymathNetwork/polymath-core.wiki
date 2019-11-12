@@ -1,14 +1,16 @@
 # Manual Approval Transfer Manager
 
-- **Introduced in**: 2.0.0
-- **Contract name**: ManualApprovalTransferManager.sol
-- **Type**: Transfer Manager Module
-- **Compatible Protocol Version**: 2.x - *
+|      |       |
+|------|-------|
+|**Introduced in**| 2.0.0|
+|**Contract name**| ManualApprovalTransferManager.sol|
+|**Type**| Transfer Manager Module|
+|**Compatible Protocol Version**| ^2.0.0|
 
 ## How it works
 
-The Manual Approval Transfer Manager module works by allowing to manually approve or block transactions between account addresses. The Manual approval allows the issuer to create an allowance (that has been approved) with an added expiry time frame for the allowance period. This will cause a transaction from said from/to accounts to succeed even if a different TM said otherwise (or even if those accounts were not part of the GTM’s whitelist).
-Whereas the manual blocking allows the issuer to specify a list of blocked address pairs with an associated expiry time for the block. In this case, this will make the transaction fail, even if all the other TMs said the transaction was approved.
+The Manual Approval Transfer Manager module works by allowing to manually approve or block transactions between account addresses. The Manual approval allows the issuer to create an allowance (that has been approved) with an added expiry time frame for the allowance period. **This will cause a transaction from said from/to accounts to succeed even if a different TM said otherwise (or even if those accounts were not part of the GTM’s whitelist)**.
+Whereas the manual blocking allows the issuer to specify a list of blocked address pairs with an associated expiry time for the block. **In this case, this will make the transaction fail, even if all the other TMs said the transaction was approved**.
 
 ## Key functionalities (as defined in the Smart Contract)
 
@@ -181,18 +183,18 @@ This function allows the issuer to remove multiple pairs of addresses form manua
 This function gets called to return all the actives approvals that correspond to a specific address.
 
 
-        /**
-         * @notice Returns the all active approvals corresponds to an address
-         * @param _user Address of the holder corresponds to whom list of manual approvals
-         * need to return
-         * @return address[] addresses from
-         * @return address[] addresses to
-         * @return uint256[] allowances provided to the approvals
-         * @return uint256[] expiry times provided to the approvals
-         * @return bytes32[] descriptions provided to the approvals
-         */
-        function getActiveApprovalsToUser(address _user) external view returns(address[] memory, address[] memory, uint256[] memory, uint256[] memory, bytes32[] memory)
-
+       /**
+        * @notice Returns all active approvals correspond to an address
+        * @param _user Address of the holder corresponds to whom the list of manual approvals
+        * need to return
+        * @return address[] addresses from
+        * @return address[] addresses to
+        * @return uint256[] initial allowances provided to the approvals
+	* @return uint256[] remaining allowance of an approval
+        * @return uint256[] expiry times provided to the approvals
+        * @return bytes32[] descriptions provided to the approvals
+        */
+        function getActiveApprovalsToUser(address _user) external view returns(address[] memory, address[] memory, uint256[] memory, uint256[] memory, uint256[] memory, bytes32[] memory)
 
 
 ### Get Approval Details 
@@ -205,9 +207,10 @@ This function retrieves the details of the approval that corresponds to _from an
          * @param _to Address of the receiver
          * @return uint256 expiryTime of the approval
          * @return uint256 allowance provided to the approval
+         * @return uint256 the remaining allowance
          * @return uint256 Description provided to the approval
          */
-        function getApprovalDetails(address _from, address _to) external view returns(uint256, uint256, bytes32)
+         function getApprovalDetails(address _from, address _to) external view returns(uint256, uint256,uint256, bytes32)
 
 
 ### Get Total Approvals Length
@@ -225,15 +228,17 @@ This function simply returns the current number of active approvals
 Get the details of all the transfer approvals
 
 
-        /**
-         * @notice Get the details of all approvals
-         * @return address[] addresses from
-         * @return address[] addresses to
-         * @return uint256[] allowances provided to the approvals
-         * @return uint256[] expiry times provided to the approvals
-         * @return bytes32[] descriptions provided to the approvals
-         */
-        function getAllApprovals() external view returns(address[] memory, address[] memory, uint256[] memory, uint256[] memory, bytes32[] memory)
+         /**
+          * @notice Get the details of all approvals
+          * @return address[] addresses from
+          * @return address[] addresses to
+          * @return uint256[] initial allowances provided to the approvals
+          * @return uint256[] the remaining allowance
+          * @return uint256[] expiry times provided to the approvals
+          * @return bytes32[] descriptions provided to the approvals
+          */
+          function getAllApprovals() external view returns(address[] memory, address[] memory, uint256[] memory, uint256[] memory, uint256[] memory, bytes32[] memory)
+
 
 
 ## Know Issues/bugs
