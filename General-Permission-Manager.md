@@ -1,14 +1,15 @@
 # General Permission Manager
 
-- **Introduced in:** 1.3.0
-- **Last updated:** 2.0.0
-- **Contract name:** GeneralPermissionManager
-- **Compatible ST Protocol version range:** 1.x - *
-- **Type:** Permission Manager Module
+|         |        |
+|----------|------------|
+|**Introduced in** | 1.3.0 |
+|**Contract name** | GeneralPermissionManager.sol|
+|**Compatible ST Protocol version range**| ^3.0.0|
+|**Type**| Permission Manager Module|
 
 ## How it works
 
-The GPM allows the issuer to add wallets as delegates and to give them permissions to use restricted functions on other modules. Every time one of these functions is called on a module, it will check if the sender is allowed to do it.     
+The GPM allows the issuer to add wallets as delegates and to give them permission to use restricted functions on other modules. Every time one of these functions is called on a module, it will check if the sender is allowed to do it.     
 For example, the issuer can give an associate the ability to work on the tokens whitelist by giving his address the `WHITELIST` permission on the `GeneralTransferManager`.
 
 ## Key functionalities (as defined in the Smart Contract)
@@ -35,6 +36,11 @@ Called by modules when restricted functions are called by a non-owner wallet. If
 ### Adding delegates
 
 To change permission, it is necessary to have added a delegate previously. This can be done by calling the following function, where `_details` is a required description (I.E: “Business partner”, “KYC Partner”) for the `_delegate`.
+Some required checks:- 
+* `_delgate` address shouldn’t be 0x0.
+* `_details` shouldn’t be bytes32(0).
+* `_delegate` shouldn’t already exist.
+
 
         /**
          * @notice Used to add a delegate
@@ -48,7 +54,17 @@ This means the order of the right operations is:
 1. Add a delegate
 2. Add as many permissions as needed on different modules to an existing delegate.
 
-**Note:** Only issuer or a designated ADMIN (through this module) can add delegates.
+**Note:** Only the issuer or a designated ADMIN (through this module) can add delegates.
+
+### Adding delegates Multi
+This is a batch version of the `addDelegate()` function with the same checks.
+    
+    /**
+     * @notice Used to add multiple delegates in a batch
+     * @param _delegates An array of Ethereum addresses of the delegates
+     * @param _details An array of details about the delegates i.e `Belongs to financial firm`
+     */
+    function addDelegateMulti(address[] calldata _delegates, bytes32[] calldata _details) external withPerm(ADMIN)
 
 ### Changing permissions
 
@@ -102,6 +118,14 @@ By removing a delegate, all its permission will be removed too. This means that 
          */
         function deleteDelegate(address _delegate) external withPerm(ADMIN)
 
+### Remove delegate Multi
+Batch version of the `deleteDelegate()` function with the same check.
+
+     /**
+     * @notice Used to delete a list of delegates
+     * @param _delegates An array of Ethereum address of delegates
+     */
+    function deleteDelegateMulti(address[] calldata _delegates) external withPerm(ADMIN)
 
 ### Getters
 
