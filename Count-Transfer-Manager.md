@@ -5,7 +5,7 @@
 |**Introduced in**| 1.0.0 |
 |**Contract name**| CountTransferManager.sol|
 |**Type**| Transfer Manager Module|
-|**Compatible Protocol Version** | ^1.0.0 |
+|**Compatible Protocol Version** | ^3.0.0 |
 
 ## How it works
 
