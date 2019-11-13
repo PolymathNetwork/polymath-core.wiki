@@ -1,8 +1,11 @@
 # Percentage Transfer Manager
 
-- **Contract name:** PercentageTransferManager
-- **Type:** Transfer Manager Module
-- **Compatible Protocol Version:** 1.x - *
+|           |           |
+|-----------|-----------|
+|**Introduced in** | 2.0.0 |
+|**Contract name**| PercentageTransferManager.sol|
+|**Type**| Transfer Manager Module|
+|**Compatible Protocol Version**| ^3.0.0
 
 ## How it works
 
@@ -24,7 +27,7 @@ This function is used to initialize the variables on the entire contract
 
 
         /**
-         * @notice Used to intialize the variables of the contract
+         * @notice Used to initialize the variables of the contract
          * @param _maxHolderPercentage Maximum amount of ST20 tokens(in %) can hold by the investor
          */
         function configure(uint256 _maxHolderPercentage, bool _allowPrimaryIssuance) public onlyFactory
@@ -32,7 +35,7 @@ This function is used to initialize the variables on the entire contract
 
 ### Transfer Restrictions
 
-This function is used to verify the transfer transaction and prevent a given account to end up with more tokens than it is allowed to. It also works by checking if an address is on the whitelist, then allowing that address to hold more than maxHolderPercentage of the tokens.
+This function is used to verify the transfer transaction and prevent a given account to end up with more tokens than it is allowed to. It also works by checking if an address is on the whitelist, then allowing that address to hold more than `maxHolderPercentage` of the tokens.
 
 
         /** 
@@ -65,7 +68,7 @@ This function sets the maximum percentage that an individual investor / token ho
 
 ### ModifyWhitelist
 
-This function allows the issuers to add or remove investor addresses from a whitelist. If an address is on the whitelist, it is allowed to hold more than maxHolderPercentage of the tokens.
+This function allows the issuers to add or remove investor addresses from a whitelist. If an address is on the whitelist, it is allowed to hold more than `maxHolderPercentage` of the tokens.
 
 
        /**
@@ -93,6 +96,7 @@ This function allows issuers to add or remove investor addresses from their STO 
 ### SetAllowPrimaryIssuance
 
 This function allows the issuer to set whether or not they want to consider a primary issuance of transfers.
+The PercentageTM has a flag the allows for bypassing the restriction on “primary issuance” as we can’t differentiate whether minting is coming from and STO or Issuer (issue function directly), this flag will also allow bypassing the restriction when the issuer is minting tokens.
 
 
        /**
@@ -100,8 +104,3 @@ This function allows the issuer to set whether or not they want to consider a pr
         * @param _allowPrimaryIssuance whether to allow all primary issuance transfers
         */
         function setAllowPrimaryIssuance(bool _allowPrimaryIssuance) public withPerm(ADMIN)
-
-
-### Know Issues/bugs
-
-- The PercentageTransferManager has a flag the allows for bypassing the restriction on “primary issuance”. Since on 2.0.0, we can’t differentiate whether minting is coming from an STO or Issuer, this flag will also allow bypassing the restriction when the issuer is minting tokens.
