@@ -1,9 +1,11 @@
 # General Transfer Manager
 
-- **Introduced in:** 1.0.0
-- **Contract name:** GeneralTransferManager
-- **Type:** Transfer Manager Module
-- **Compatible Protocol Version:** 3.0.0 - *
+|             |            |
+|-------------|------------|
+|**Introduced in**| 1.0.0 |
+|**Contract name**| GeneralTransferManager|
+|**Type**| Transfer Manager Module|
+|**Compatible Protocol Version**| ^3.0.0|
 
 ## How it works
 
@@ -26,7 +28,7 @@ The `executeTransfer()` function try to understand the behavior of the transacti
 - Otherwise, it is general transfer transaction.
   - TransferRequirement set looks like (fromValidKYC =true, toValidKYC =true, fromRestricted =true, toRestricted =true).
 
-TransferRequirement is the set of flags which need to be valid as according to the transaction type. This set of flags can be manipulated that leads to change in transaction validation rules (ex- allowing the transfer without verifying whether the sender or receiver are in whitelist or not).
+TransferRequirement is the set of flags that need to be valid according to the transaction type. This set of flags can be manipulated that leads to change in transaction validation rules (ex- allowing the transfer without verifying whether the sender or receiver is in whitelist or not).
 
 **fromValidKYC** → Defines if KYC is required for the sender.     
 **toValidKYC** → Defines if KYC is required for the receiver.     
@@ -34,7 +36,7 @@ TransferRequirement is the set of flags which need to be valid as according to t
 **toRestricted** → Defines if transfer time restriction is checked for the receiver.     
 
 **Note:** When the contract is paused, it will not check any of the above conditions.
-
+`executeTransfer()` also facilitates the dynamic whitelisting of the addresses.
 
 
         /**
@@ -54,6 +56,29 @@ TransferRequirement is the set of flags which need to be valid as according to t
             bytes calldata _data
         ) external returns(Result)
 
+### VerifyTransfer
+
+It is a stateless function which is used to verify the transaction without changing the storage value.
+
+Below functionality will be released after 3.1.0 release - 
+`verifyTransfer()` will allow dynamic whitelisting by providing the valid _data parameter.
+It has the special check which will skip the valid treasury wallet & modules having type `8` can be skipped dynamically.
+
+
+      /**
+       * @notice Default implementation of verifyTransfer used by SecurityToken
+       * @param _from Address of the sender
+       * @param _to Address of the receiver
+       */
+      function verifyTransfer(
+          address _from,
+          address _to,
+          uint256 /*_amount*/,
+          bytes memory _data
+      )
+         public
+         view
+         returns(Result, bytes32) 
 
 ### Change issuance address
 
@@ -68,55 +93,55 @@ This function is used to change the issuance addresses of your STO.
 
 ### Modify KYC data
 
-To add or remove addresses from a whitelist. 
+To add or remove addresses from a whitelist. Every piece of data related to whitelist is stored in the data store of the securityToken. 
 
     
-       /**
-        * @notice Add or remove KYC info of an investor.
-        * @param _investor is the address to whitelist
-        * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell or transfer their tokens
-        * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase or receive tokens from others
-        * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
-        */
-        function modifyKYCData(
-            address _investor,
-            uint64 _canSendAfter,
-            uint64 _canReceiveAfter,
-            uint64 _expiryTime
-        )
-            public
-            withPerm(ADMIN)
+         /**
+          * @notice Add or remove KYC info of an investor.
+          * @param _investor is the address to the whitelist
+          * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell or transfer their tokens
+          * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase or receive tokens from others
+          * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
+          */
+          function modifyKYCData(
+              address _investor,
+              uint64 _canSendAfter,
+              uint64 _canReceiveAfter,
+              uint64 _expiryTime
+          )
+             public
+             withPerm(ADMIN)
 
 
 ### Modify KYC data of multiple addresses
 
 Add or remove multiple addresses from the whitelist.
 
-      /**
-        * @notice Add or remove KYC info of an investor.
-        * @param _investors is the address to whitelist
-        * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell his tokens
-        * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase tokens from others
-        * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
-        */
-        function modifyKYCDataMulti(
-            address[] memory _investors,
-            uint64[] memory _canSendAfter,
-            uint64[] memory _canReceiveAfter,
-            uint64[] memory _expiryTime
-        )
-            public
-            withPerm(ADMIN)
+         /**
+          * @notice Add or remove KYC info of an investor.
+          * @param _investors is the address to the whitelist
+          * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell his tokens
+          * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase tokens from others
+          * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
+          */
+          function modifyKYCDataMulti(
+              address[] memory _investors,
+              uint64[] memory _canSendAfter,
+              uint64[] memory _canReceiveAfter,
+              uint64[] memory _expiryTime
+          )
+              public
+              withPerm(ADMIN)
 
 
 
 ### Modify KYC data using signed transaction
 
-This function can be called by anyone who has a valid signature and allows that person to add or remove a address from the whitelist.
+This function can be called by anyone who has a valid signature and allows that person to add or remove an address from the whitelist.
 
        /**
         * @notice Adds or removes addresses from the whitelist - can be called by anyone with a valid signature
-        * @param _investor is the address to whitelist
+        * @param _investor is the address to the whitelist
         * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell his tokens
         * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase tokens from others
         * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
@@ -144,8 +169,8 @@ This function can be called by anyone who has a valid signature and allows that 
 
       /**
         * @notice Adds or removes addresses from the whitelist - can be called by anyone with a valid signature
-        * @dev using uint256 for some uint256 variables as web3 wasn;t packing and hashing uint64 arrays properly
-        * @param _investor is the address to whitelist
+        * @dev using uint256 for some uint256 variables as web3 wasn't packing and hashing uint64 arrays properly
+        * @param _investor is the address to the whitelist
         * @param _canSendAfter is the moment when the sale lockup period ends and the investor can freely sell his tokens
         * @param _canReceiveAfter is the moment when the purchase lockup period ends and the investor can freely purchase tokens from others
         * @param _expiryTime is the moment till investors KYC will be validated. After that investor need to do re-KYC
@@ -168,7 +193,6 @@ This function can be called by anyone who has a valid signature and allows that 
      
 
 
-
 ### Modify investor flag 
 
 Flags represent the additional information about the investor i.e whether the investor is accredited or not.
@@ -188,7 +212,6 @@ Flags represent the additional information about the investor i.e whether the in
         )
             public
             withPerm(ADMIN)
-
 
 
 ### Modify investors flags 
@@ -232,9 +255,9 @@ Used to modify the transfer validation rules of given transaction type
         ) public withPerm(ADMIN)
 
 
-### Modify the transfer requirements of multiple transaction type
+### Modify the transfer requirements of multiple transaction types
 
-Used to modify the transfer validation rules of a multiple transaction types
+Used to modify the transfer validation rules of multiple transaction types
 
        /**
         * @notice Modifies the successful checks required for transfers.
@@ -272,4 +295,6 @@ Used to modify the transfer validation rules of a multiple transaction types
 - `getInvestorFlag(address _investor, uint8 _flag)` returns the given flag value.
 - `getInvestorFlags(address _investor)` returns all flags of the given investor.
 - `getAllKYCData()` returns all KYC data.
-- `getKYCData(address[] calldata _investors)` returns the KYC data of given investors
+- `getKYCData(address[] calldata _investors)` returns the KYC data of given investors.
+- `getTokensByPartition()` returns the amount of tokens for a given user as per the partition.
+
