@@ -4,7 +4,7 @@
 |---------|----------|
 |**Introduced in**| 2.1.0|
 |**Contract name**| VestingEscrowWallet.sol|
-|** Compatible protocol version**| ^3.0.0 |
+|**Compatible protocol version**| ^3.0.0 |
 |**Type**| Wallet Module|
 
 # How it works
