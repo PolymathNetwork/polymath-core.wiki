@@ -1,9 +1,11 @@
 # Dividend Checkpoint Module
 
-- **Introduced in:** 1.3.0
-- **Contract name:** DividendCheckpointModule
-- **Compatible ST Protocol version range:** TBD
-- **Type:** Checkpoint Module
+|          |           |
+|----------|-----------|
+|**Introduced in**| 1.3.0|
+|**Contract name**| DividendCheckpointModule |
+|**Compatible ST Protocol version range**| ^3.0.0 |
+|**Type** | Checkpoint Module |
 
 ## How it works
 
@@ -14,7 +16,7 @@ This module allows the issuer to define checkpoints at which token balances and 
 
 Under certain conditions, the function pushDividendPayment
 
-- May fail due to block gas limits. If the total number of investors that ever held tokens is greater than ~15,000.  If this happens investors can pull their dividends, or the Issuer can use pushDividendPaymentToAddresses to provide an explicit address list in batches.
+- May fail due to block gas limits. If the total number of investors that ever held tokens is greater than ~15,000.  If this happens investors can pull their dividends, or the Issuer can use `pushDividendPaymentToAddresses()` to provide an explicit address list in batches.
 
 ## Key functionalities (as defined in the Smart Contract)
 
@@ -100,7 +102,7 @@ This function allows the issuer to set the withholding tax rates for investors.
 This function allows the issuer to push dividends to the provided list of addresses.
 
 
-    /**
+        /**
          * @notice Issuer can push dividends to provided addresses
          * @param _dividendIndex Dividend to push
          * @param _payees Addresses to which to push the dividend
@@ -151,12 +153,12 @@ Note:  If the dividend contract is paused then it will not allow investors to pu
 This internal function allows for the payment of dividends.
 
 
-    /**
-    * @notice paying dividends
-    * @param _payee Address of investor
-    * @param _dividend Storage with previously issued dividends
-    * @param _dividendIndex Dividend to pay
-    */
+     /**
+      * @notice paying dividends
+      * @param _payee Address of investor
+      * @param _dividend Storage with previously issued dividends
+      * @param _dividendIndex Dividend to pay
+      */
         function _payDividend(address _payee, Dividend storage _dividend, uint256 _dividendIndex)
         
 
@@ -222,7 +224,7 @@ This function allows the issuer to withdraw withheld tax from the dividend index
 This function allows the issuer to change the maturity/expiry dates of a given dividendIndex. 
 
 
-    /**
+        /**
          * @notice Allows issuer to change maturity/expiry dates for dividends
          * @dev NB - setting the maturity of a currently matured dividend to a future date
          * @dev will effectively refreeze claims on that dividend until the new maturity date passes
@@ -237,7 +239,7 @@ This function allows the issuer to change the maturity/expiry dates of a given d
 
 ### Change the treasury wallet address
 
-The function used to change the treasury wallet address. Can only be called by the issuer.
+The function used to change the treasury wallet address. It can only be called by the issuer.
 
 
         /**
@@ -259,10 +261,13 @@ The function used to change the treasury wallet address. Can only be called by t
 
 
 # Ether Dividend Checkpoint Module
-- **Introduced in:** 1.3.0
-- **Contract(s) name:** EtherDividendCheckpoint
-- **Compatible ST Protocol version range:** 1.3.x - *
-- **Type:** Checkpoint Module
+
+|           |          |
+|-----------|----------|
+|**Introduced in**| 1.3.0 |
+|**Contract(s) name**| EtherDividendCheckpoint.sol|
+|**Compatible ST Protocol version range**| ^3.0.0 |
+|**Type**| Checkpoint Module |
 
 ## How it works
 
@@ -342,10 +347,10 @@ This function is used to create a dividend with a provided checkpoint and also a
 2. Dividend expiry must be greater than the maturity ("Expiry is before maturity")
 3. Dividend expiry date must be greater than the present moment ("Expiry can’t be in the past")
 4. Dividend sent must be greater than 0. ("No dividend sent")
-5. The checkpointId must be less than or equal to the ISecurityToken(securityToken).currentCheckpointId())
+5. The checkpointId must be less than or equal to the `ISecurityToken(securityToken).currentCheckpointId()`
 6. Name cannot be 0
 7. The zero address cannot be included in the excluded addresses list ("Invalid address")
-8. Cannot dupe the system with excluded address: !dividends[dividendIndex].dividendExcluded[_excluded[j]]
+8. Cannot dupe the system with excluded-address: `!dividends[dividendIndex].dividendExcluded[_excluded[j]]`
 
 
         /**
@@ -374,7 +379,7 @@ This function allows the issuer to have the ability to reclaim remaining unclaim
 
 **Function Requirements:** 
 
-1. _dividendIndex must be less than the dividends.length ("Incorrect dividend index")
+1. `_dividendIndex` must be less than the dividends.length ("Incorrect dividend index")
 2. The current time period must be great than or equal to the dividends[_dividendIndex].expiry time ("Dividend expiry is in the future")
 
 
@@ -387,7 +392,7 @@ This function allows the issuer to have the ability to reclaim remaining unclaim
 
 ### Withdraw withholding
 
-This function allows the issuer to withdraw the withheld tax.
+This function allows the issuer to withdraw the withheld tax. This collected tax will directly be transferred to the treasury wallet.
 
 **Requirements:** 
 
@@ -404,10 +409,12 @@ This function allows the issuer to withdraw the withheld tax.
 
 # ERC20 Dividend Checkpoint Module
 
-- **Introduced in:** 1.3.0
-- **Contract(s) name:** ERC20DividendCheckpoint
-- **Compatible ST Protocol version range:** 1.x - *
-- **Type:** Checkpoint Module
+|          |            |
+|----------|------------|
+|**Introduced in**| 1.3.0|
+|**Contract(s) name**| ERC20DividendCheckpoint.sol|
+|**Compatible ST Protocol version range**| ^3.0.0|
+|**Type**| Checkpoint Module|
 
 ## How it works
 
@@ -503,10 +510,10 @@ This function allows the issuer to create a dividend with a provided checkpoint 
 3. Dividend expiry date must be greater than the present moment ("Expiry can’t be in the past")
 4. Dividend sent must be greater than 0. ("No dividend sent")
 5. The token cannot be the zero address(0) ("Invalid token")
-6. checkpointId must be less than or equal to the securityTokenInstance.currentCheckpointId()("Invalid checkpoint")
-7. IERC20(_token).transferFrom(msg.sender, address(this), _amount) needs to have enough allowance to make a transfer ("insufficient allowance")
+6. checkpointId must be less than or equal to the `securityTokenInstance.currentCheckpointId()("Invalid checkpoint")`
+7. `IERC20(_token).transferFrom(msg.sender, address(this), _amount)` needs to have enough allowance to make a transfer ("insufficient allowance")
 8. The name cannot be 0.
-9. Cannot dupe the system with excluded address: !dividends[dividendIndex].dividendExcluded[_excluded[j]], "duped exclude address");
+9. Cannot dupe the system with excluded-address: `!dividends[dividendIndex].dividendExcluded[_excluded[j]], "duped exclude address");`
 
 
         /**
