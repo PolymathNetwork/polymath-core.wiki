@@ -1,13 +1,17 @@
 # Capped STO
 
-
-- **Contract name:** CappedSTO
-- **Type:** STO
-- **Compatible Protocol Version:** 1.x - *
+|           |               |
+|-----------|---------------|
+|**Introduced in**| 1.0.0|
+|**Contract name**| CappedSTO.sol|
+|**Type**| STO|
+|**Compatible Protocol Version**| ^3.0.0|
 
 ## How it Works
 
-The Capped STO module allows issuers to set up a capped STO for their token distribution. The Capped STO sets a limit on the funding accepted and the number of tokens that will be distributed. Capped STOs are the most typical when it comes to what issuers want for STO structure used in a token sale. 
+The Capped STO module allows issuers to set up a capped STO for their token distribution. The Capped STO sets a limit on the funding accepted and the number of tokens that will be distributed. Capped STOs are the most typical when it comes to what issuers want for STO structure used in a token sale.
+STO can be of two types on the basis of the token distribution, We are facilitating both types (i.e pre-mint & mint on buying) through a single contract but before the start time of the STO issuer has to choose what kind of STO type they want to go for.
+ 
 
 ## Key Functionalities (as defined in the Smart Contract)
 
@@ -44,10 +48,27 @@ The Configure function is used to initialize all of the capped STO contract vari
             public
             onlyFactory
 
-      
+### Allow Pre-Minting
+
+This function is a gateway function to allow pre-minting in the STO. It can only be called before the start time of the STO. It will pre mint all tokens (i.e sum of all the tiers) and assigned to STO contract itself. 
+
+     /**
+      * @notice This function will allow STO to Pre-mint all tokens those will be distributed in the sale
+      */
+     function allowPreMinting() external withPerm(ADMIN)
+
+### Revoke Pre-Minting
+
+This function is used to revoke pre-mint type that will lead to burn all pre-minted tokens.
+
+      /**
+       * @notice This function will revoke the pre-mint flag of the STO
+       */
+     function revokePreMintFlag() external withPerm(ADMIN)
+
 ### Change allows beneficial investments
 
-This function allows the issuer to set the allowed beneficiary to different than the funder. The only input parameter a boolean to allow or disallow beneficial investments. 
+This function allows the issuer to set the allowed beneficiary to different from the funder. The only input parameter a boolean to allow or disallow beneficial investments. 
 
 
         /**
@@ -59,7 +80,7 @@ This function allows the issuer to set the allowed beneficiary to different than
 
 ### Buy tokens from the STO
 
-This function is a low-level token purchase and should never be overridden. The parameter for this function is the address of the beneficiary who will be performing the token purchase from the STO.
+This function is a low-level token purchase and should never be overridden. The parameter for this function is the address of the beneficiary who will be performing the token purchase from the STO. If the STO type is pre-mint then ROI will be transferred from the contract itself otherwise transferred from the genesis.
 
          /**
           * @notice Low level token purchase ***DO NOT OVERRIDE***
@@ -68,10 +89,10 @@ This function is a low-level token purchase and should never be overridden. The 
         function buyTokens(address _beneficiary) public payable whenNotPaused nonReentrant
 
 
-
 ### Buy tokens from the STO using POLY
 
-This function is also for low-level token purchasing. The only parameter this function accepts is for the amount of POLY wanted to invest in the STO.
+This function is also for low-level token purchasing. The only parameter this function accepts is for the amount of POLY wanted to invest in the STO. If the STO type is pre-mint then ROI will be transferred from the contract itself otherwise transferred from the genesis.
+
 
          /**
           * @notice low level token purchase
@@ -82,14 +103,14 @@ This function is also for low-level token purchasing. The only parameter this fu
 
 ### Cap reached
 
-This function simply checks whether or not the STO cap has been reached. It returns a simple yes or no.
+This function simply checks whether or not the STO cap has been reached. It returns a simple true or false.
+
 
        /**
         * @notice Checks whether the cap has been reached.
         * @return bool Whether the cap was reached
         */
         function capReached() public view returns(bool)
-
 
 
 ### Get tokens sold in a sale
@@ -105,7 +126,7 @@ This function returns the total number of tokens sold during/after the capped ST
 
 ### Get the STO details
 
-This function returns all of the details for issuers to review about their Capped STO.
+This function returns all of the details for issuers to review their Capped STO.
  
 
         /**
@@ -118,10 +139,20 @@ This function returns all of the details for issuers to review about their Cappe
          * @return Number of individual investors this STO have.
          * @return Amount of tokens get sold.
          * @return Boolean value to justify whether the fundraising type is POLY or not, i.e true for POLY.
+         * @return Boolean value to know the nature of the STO Whether it is pre-mint or mint on buying type sto.
          */
-        function getSTODetails() public view returns(uint256, uint256, uint256, uint256, uint256, uint256, uint256, bool)
+        function getSTODetails() public view returns(uint256, uint256, uint256, uint256, uint256, uint256, uint256, bool, bool)
 
 
 ### Invest ETH in STO (As a send transaction)
 
 The fallback function will be used to invest ETH into STO using a simple send transaction
+
+### Finalize
+Similar to USDTieredSTO, Now CappedSTO is also gets finalized explicitly by calling `finalize()` function (can only be called by the owner of ST and by whom possess ADMIN permission). This function will transfer all the remaining funds to the treasuryWallet.
+
+     /**
+     * @notice Finalizes the STO and mint remaining tokens to treasury address
+     * @notice Treasury wallet address must be whitelisted to successfully finalize
+     */
+    function finalize() external withPerm(ADMIN)
