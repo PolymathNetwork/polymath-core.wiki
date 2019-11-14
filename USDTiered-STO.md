@@ -1,33 +1,40 @@
 # USDTieredSTO 
 
-- **Introduced in:** 2.0.0
-- **Contract name:** USDTieredSTO
-- **Type:** STO Module
-- **Compatible Protocol Version:** 2.x - *
+|            |           |
+|-------------|----------|
+|**Introduced in**| 2.0.0|
+|**Contract name**| USDTieredSTO.sol|
+|**Type**| STO Module|
+|**Compatible Protocol Version**| ^3.0.0|
 
 ## How it works
 
-Allows a security token to be issued in return for investment (security token offering) in various currencies (ETH, POLY & a USD stable coin). The price of tokens is denominated in USD and the STO allows multiple tiers with different price points to be defined. Discounts for investments made in POLY can also be defined.
+Allows a security token to be issued in return for investment (security token offering) in various currencies (ETH, POLY & a USD stable coin/ stable coin w.r.t denominated currency). The price of tokens is denominated in denominated Currency (Provided by the issuer at the configuration time) and the STO allows multiple tiers with different price points to be defined. Discounts for investments made in POLY can also be defined. 
+
+STO can be of two types on the basis of the token distribution, We are facilitating both types (i.e pre-mint & mint on buying) through a single contract but before the start time of the STO issuer has to choose what kind of STO type they want to go for.
+
 
 ## Key functionalities (as defined in the Smart Contract)
 ### Initialization
 
-The contract is initialized with all of the parameters needed to setup the STO (tier information, wallet addresses and so on). 
+The contract is initialized with all of the parameters needed to set up the STO (tier information, wallet addresses and so on). 
 
         /**
-         * @notice Function used to intialize the contract variables
+         * @notice Function used to initialize the contract variables
          * @param _startTime Unix timestamp at which offering get started
          * @param _endTime Unix timestamp at which offering get ended
          * @param _ratePerTier Rate (in USD) per tier (* 10**18)
          * @param _tokensPerTierTotal Tokens available in each tier
          * @param _nonAccreditedLimitUSD Limit in USD (* 10**18) for non-accredited investors
-         * @param _minimumInvestmentUSD Minimun investment in USD (* 10**18)
+         * @param _minimumInvestmentUSD Minimum investment in USD (* 10**18)
          * @param _fundRaiseTypes Types of currency used to collect the funds
          * @param _wallet Ethereum account address to hold the funds
          * @param _treasuryWallet Ethereum account address to receive unsold tokens
-         * @param _usdTokens Contract address of the stable coins
+         * @param _stableTokens Contract address of the stable coins
+         * @param _customOracleAddresses Addresses of the custom oracles
+         * @param _denominatedCurrency Symbol of the denominated currency
          */
-        function configure(
+       function configure(
             uint256 _startTime,
             uint256 _endTime,
             uint256[] memory _ratePerTier,
@@ -39,17 +46,35 @@ The contract is initialized with all of the parameters needed to setup the STO (
             FundRaiseType[] memory _fundRaiseTypes,
             address payable _wallet,
             address _treasuryWallet,
-            address[] memory _usdTokens
-        )
-            public
-            onlyFactory
+            IERC20[] memory _stableTokens,
+            address[] memory _customOracleAddresses,
+            bytes32 _denominatedCurrency
+       )
+          public
+         onlyFactory
 
-Configuration can be considered in 5 separate sections, each of which can be modified anytime between the creation of the USDTieredSTO and the start time of the STO. When the issuer is configuring their STO, they need to provide an array of addresses of stable coins they will accept (changed from earlier as the only option was the DAI stable coin). 
+Configuration can be considered in 5 separate sections, each of which can be modified anytime between the creation of the USDTieredSTO and the start time of the STO. When the issuer is configuring their STO, they need to provide an array of addresses of stable coins they will accept. 
+
+### Allow Pre-Minting
+This function is a gateway function to allow pre-minting in the STO. It can only be called before the start time of the STO. It will pre mint all tokens (i.e sum of all the tiers) and assigned to STO contract itself. 
+
+     /**
+      * @notice This function will allow STO to Pre-mint all tokens those will be distributed in the sale
+      */
+    function allowPreMinting() external withPerm(ADMIN)
+
+### Revoke Pre-Minting
+This function is used to revoke pre-mint type that will lead to burn all pre-minted tokens.
+
+     /**
+      * @notice This function will revoke the pre-mint flag of the STO
+      */
+     function revokePreMintFlag() external withPerm(ADMIN)
 
 
 ### Modify Times
 
-Allows you to modify the start or end time of the STO.
+It allows you to modify the start or end time of the STO.
 
 
         /**
@@ -60,10 +85,10 @@ Allows you to modify the start or end time of the STO.
         function modifyTimes(uint256 _startTime, uint256 _endTime) external
 
 
-
 ### Modify Tiers
 
-This function allows you to modify the details of your STOs tiers. Primarily, it allows you to customize the rates you want to set for each tier, the discount rates per tier for investors using POLY, the total amount of tokens you want to allocate to each tier and the token amount of tokens you want to allocate to investors getting a discount because they are buying with POLY.
+This function allows you to modify the details of your STOs tiers. Primarily, it allows you to customize the rates you want to set for each tier, the discount rates per tier for investors using POLY, the total amount of tokens you want to allocate to each tier and the token amount of tokens you want to allocate to investors getting a discount because they are buying with POLY. 
+If **preMintAllowed** flag is activated then extra tokens will be minted if total tokens in all tiers is greater than the earlier sum otherwise they get burned.  
 
 **A few things to note:**
 
@@ -91,7 +116,7 @@ This function allows you to modify the details of your STOs tiers. Primarily, it
 
 ### Modify Addresses 
 
-Allows you to modify the addresses used for the STO. This also allows USDTieredSTO to accept multiple Stable Coin addresses instead of just a single stable coin address
+It allows you to modify the addresses used for the STO. This also allows USDTieredSTO to accept multiple Stable Coin addresses instead of just a single stable coin address
 
     /**
          * @dev Modifies addresses used as a wallet, reserve wallet, and USD token
@@ -108,14 +133,8 @@ Allows you to modify the addresses used for the STO. This also allows USDTieredS
 
 ### Modify Funding
 
-This function is used to modify the type of funding your STO will be accepted as well as general STO structure. This includes adding tiers with discount rates to your STO and more. First, you can only modify the type of funding if the STO has yet to begin. If that is the case, the options that you can alter or add are the following:
-
-
-1. Fundraise type (in ETH, POLY, DAI or all)
-2. The number of tiers you want to have during your STO
-3. The amount of tokens you are allocating to each tier
-4. The amount of tokens allocated for a discount in your tiers when investors use POLY to invest
-
+This function is used to modify the type of funding your STO will be accepted i.e Fundraise type (in ETH, POLY, DAI or all).
+ 
 
         /**
          * @dev Modifies fund raise types
@@ -126,7 +145,7 @@ This function is used to modify the type of funding your STO will be accepted as
 
 ### Modify Limits
 
-Allows you to modify the limits for non-accredited investors and minimum investment (in USD) for the STO.
+It allows you to modify the limits for non-accredited investors and minimum investment (in USD) for the STO.
 
 
         /**
@@ -152,11 +171,11 @@ Each tier defines the following attributes:
         // How many token units are available in this tier (relative to totalSupply) at the ratePerTierDiscountPoly rate
         uint256 tokensDiscountPoly;
         // How many tokens have been minted in this tier (relative to totalSupply)
-        uint256 mintedTotal;
+        uint256 totalTokensSoldInTier;
         // How many tokens have been minted in this tier (relative to totalSupply) for each fund raise type
-        mapping (uint8 => uint256) minted;
+        mapping (uint8 => uint256) tokenSoldPerFundType;
         // How many tokens have been minted in this tier (relative to totalSupply) at discounted POLY rate
-        uint256 mintedDiscountPoly;
+        uint256 soldDiscountPoly;
     }
 
 You can have as many tiers as needed, and each tier will be filled sequentially. If `tokensDiscountPoly` is not 0, then the tier has some quota of tokens which are offered at a discounted price (`ratePerTierDiscountPoly`) for POLY investments.
@@ -166,9 +185,10 @@ N.B.: While theoretically, it’s possible to have a large number of tiers, due 
 
 ### Oracles
 
-In order to convert between ETH & POLY investments and USD (in which the STO is denominated), the STO makes use of pricing oracles.
-This function checks to see if the fundraise type is equal to the fundraise rates in Poly, ETH and DAI. For example, it checks the rates with the oracle to see if the fundraise type equals the fundraise type in Poly, ETH and/or DAI and then the Oracle returns the results. The function reverts if it doesn’t have the correct funding.
+In order to convert between ETH & POLY investments into USD(default denominated currency) / denominated currency (in which the STO is denominated) the STO makes use of pricing oracles.
+This function checks to see if the fundraise type is equal to the fundraise rates in POLY, ETH and DAI. For example, it checks the rates with the oracle to see if the fundraise type equals the fundraise type in POLY, ETH and/or DAI and then the Oracle returns the results. The function reverts if it doesn’t have the correct funding.
 
+### Get Rate
 
     /**
      * @dev returns current conversion rate of funds
@@ -180,9 +200,28 @@ The `getRate` function allows a caller to determine the current rate for each fu
 
 NB - this rate varies over time, so there is no guarantee that the returned rate will still be valid on a subsequent transaction (see Buying Tokens for how to mitigate this).
 
+### Modify Oracle
+This function is used to change the oracle addresses and can only be called by the owner of the ST. By default, Polymath is providing ETH/USD & POLY/USD oracle while using this functionality issuer can use their own deployed oracle respective to the denominated currency.       
+**Note** - If Issuer wants to change the `denominatedCurrency` then they have to change the rates as well according to the denominated currency. It is advised to call `modifyTiers()` just after calling `modifyOracles()` from the dApp side. `denominatedCurrency` can only be changed before the STO starts.
+
+The issuer is allowed to set the oracle address for either ETH or POLY or allowed to set both. it depends upon its selected fundraise types. When `_denominatedCurrencySymbol != bytes32(0)` it means oracle address array length should be equal 2. 
+* If fund raise type is ETH then `_customOracleAddresses = [ETH_oracle_address, 0x0]`.
+* If raise type POLY then  `_customOracleAddresses = [0x0, POLY_oracle_address]`.
+* If raise type ETH and POLY both `_customOracleAddresses = [ETH_oracle_address, POLY_oracle_address]`.
+
+      /**
+       * @notice Modifies the oracle addresses and the denominated currency
+       * @dev If custom oracle addresses and denominated currency symbol are 0x0 then it will automatically
+       * fallback to the Polymath oracle addresses and USD denominated currency symbol
+       * @param _customOracleAddresses Addresses of the oracles
+       * @param _denominatedCurrencySymbol Symbol of the Fiat currency used for denomination
+       */
+      function modifyOracles(address[] calldata _customOracleAddresses, bytes32 _denominatedCurrencySymbol) external
+
+
 ### Buying Tokens
 
-Tokens can be issued in return for investments made in ETH, POLY or DAI (or generally any USD stable coin). The currencies accepted are configured in the STO via the `modifyFunding` function.
+Tokens can be issued in return for investments made in ETH, POLY or DAI (or generally any USD stable coin). The currencies accepted are configured in the STO via the modifyFunding function.
 
 For each currency type, there are two functions that can be used to make an investment. For example, for ETH we have:
 
@@ -198,14 +237,14 @@ For each currency type, there are two functions that can be used to make an inve
 
 `buyWithETH` accepts ETH as an investment currency and will purchase a number of tokens that corresponds to the amount of ETH sent with the function.
 
-**2.0.1 UPGRADE:** buyWithETHRateLimited` accepts ETH as an investment currency and will purchase a number of tokens that correspond to the amount of ETH sent with the function. However, it will also ensure that at least `_minTokens` are purchased or otherwise revert and return the invested ETH. This allows the investor to establish a guarantee on a minimum ETH / USD rate and tier point that their purchase is made.
+While `buyWithETHRateLimited` accepts ETH as an investment currency and will purchase a number of tokens that correspond to the amount of ETH sent with the function. However, it will also ensure that at least _minTokens are purchased or otherwise revert and return the invested ETH. This allows the investor to establish a guarantee on a minimum ETH / USD rate and tier point that their purchase is made.
 
-For investments made in POLY or with a stable coin, we have equivalent functions. Before calling these `buyWith…` functions though, the investor must have approved a corresponding amount of tokens to the STO address (called `approve` on the POLY or stable coin contract with the address of the STO contract, and the amount of POLY / stable coin being invested). These functions also take as a parameter the exact amount of tokens being invested.
+For investments made in POLY or with a stable coin, we have equivalent functions. Before calling this `buyWith… ` functions though, the investor must have approved a corresponding amount of tokens to the STO address (called approve on the POLY or stable coin contract with the address of the STO contract, and the amount of POLY / stable coin being invested). These functions also take as a parameter the exact amount of tokens being invested.
 
 
-    function buyWithPOLY(address _beneficiary, uint256 _investedPOLY) external returns (uint256, uint256, uint256)
+       function buyWithPOLY(address _beneficiary, uint256 _investedPOLY) external returns (uint256, uint256, uint256)
     
-    function buyWithUSD(address _beneficiary, uint256 _investedSC, IERC20 _usdToken) external returns (uint256, uint256, uint256)
+       function buyWithUSD(address _beneficiary, uint256 _investedSC, IERC20 _usdToken) external returns (uint256, uint256, uint256)
     
          /**
           * @notice Purchase tokens using POLY
@@ -225,20 +264,19 @@ For investments made in POLY or with a stable coin, we have equivalent functions
         function buyWithUSDRateLimited(address _beneficiary, uint256 _investedSC, uint256 _minTokens, IERC20 _usdToken)
             public validSC(address(_usdToken)) returns (uint256, uint256, uint256)
 
+If STO type is preMint then required tokens are transferred from the STO balance.
 
 ### Refunds
 
-If funds are sent which can’t be fully invested (for example if a non-accredited investor limit is reached, or the STO has sold all tokens) any uninvested funds are refunded to the investor.
-
-**2.0.1 UPGRADE:** This can also happen if the underlying security token only allows tokens with a certain granularity and the sent funds would result in purchasing tokens with a more granular quantity.
+If funds are sent which can’t be fully invested (for example if a non-accredited investor limit is reached, or the STO has sold all tokens) any uninvested funds are refunded to the investor. This can also happen if the underlying security token only allows tokens with a certain granularity and the sent funds would result in purchasing tokens with a more granular quantity.
 
 ### Accredited vs. Non-Accredited Investor Limits
 
-Note: The below functions work in a way that controls situations when an investor (accredited or not) is buying tokens from an issuer. For example, when an investor wants to invest in a token, these functions control situations such as if there is a minimum limit of investment that every investor must respect or when a non-accredited investor can’t buy any more tokens due to a non-accredited investor limit. The difference between accredited and non accredited in this situation is that an accredited investor doesn’t have any limit on what they can buy whereas a non accredited investor has a limit (However, accredited may have a minimum amount they have to buy).
+**Note**: The below functions work in a way that controls situations when an investor (accredited or not) is buying tokens from an issuer. For example, when an investor wants to invest in a token, these functions control situations such as if there is a minimum limit of investment that every investor must respect or when a non-accredited investor can’t buy any more tokens due to a non-accredited investor limit. The difference between accredited and non accredited in this situation is that an accredited investor doesn’t have any limit on what they can buy whereas a non accredited investor has a limit (However, accredited may have a minimum amount they have to buy).
 
 ### Non-accredited Limit
 
-Allows you to change the non-accredited investors limit.
+It allows you to change the non-accredited investors' limit.
 
 
         /**
@@ -255,7 +293,7 @@ Allows you to change the non-accredited investors limit.
 
 ### Finalization
 
-The USDTieredSTO can be finalized at any time. Finalizing the STO will close it to any further investments, and mint any remaining unsold tokens to the `treasuryW``allet` specified in `modifyAddresses`.
+The USDTieredSTO can be finalized at any time. Finalizing the STO will close it to any further investments, and mint (or transfer in the case of `preMint`) any remaining unsold tokens to the treasuryWallet specified in `modifyAddresses()`.
 
 
     /**
@@ -264,12 +302,12 @@ The USDTieredSTO can be finalized at any time. Finalizing the STO will close it 
      */
     function finalize() external;
 
-N.B. When the end of the STO is reached the STO will not auto-mint outstanding tokens. The Issuer has to manually call finalize() in order for the unsold tokens to be minted.
+**Note-** When the end of the STO is reached the STO will not auto-mint outstanding tokens. The Issuer has to manually call finalize() in order for the unsold tokens to be minted.
 
 
 ### Change allows beneficial investments
 
-This function allows the issuer to set the allowed beneficiary to different than the funder. The only input parameter a boolean to allow or disallow beneficial investments.
+This function allows the issuer to set the allowed beneficiary to different from the funder. The only input parameter a boolean to allow or disallow beneficial investments.
 
 
         /**
@@ -353,7 +391,7 @@ This function is used to return the total number of tokens sold in a given tier.
          * param _tier The tier to calculate sold tokens for
          * @return uint256 Total number of tokens sold in the tier
          */
-        function getTokensSoldByTier(uint256 _tier) external view returns (uint256)
+        function getTotalTokensSoldByTier(uint256 _tier) external view returns (uint256)
 
 
 ### Get STO details
@@ -371,9 +409,10 @@ This function returns all of the details for issuers to review their USDTieredST
          * @return Amount of funds raised
          * @return Number of individual investors this STO have.
          * @return Amount of tokens sold.
-         * @return Array of bools to show if funding is allowed in ETH, POLY, SC respectively
+         * @return Array of bools to show if funding is allowed in ETH, POLY, SC respectively.
+         * @return Boolean value to know the nature of the STO whether it is pre-mint or mint on buying type sto.
          */
-        function getSTODetails() external view returns(uint256, uint256, uint256, uint256[] memory, uint256[] memory, uint256, uint256, uint256, bool[] memory)
+        function getSTODetails() external view returns(uint256, uint256, uint256, uint256[] memory, uint256[] memory, uint256, uint256, uint256, bool[] memory, bool)
 
 
 ### Get Accredited data
@@ -425,3 +464,17 @@ Checks whether the cap has been reached or not.
          * @return bool Whether the cap was reached
          */
         function capReached() public view returns (bool)
+
+### Get Custom Oracle Address
+
+Use to get the custom oracle addresses set by the issuer itself.
+      
+      /**
+       * @dev returns the custom oracle address
+       * @param _fundRaiseType Fund raise type to get rate of
+       */
+    function getCustomOracleAddress(FundRaiseType _fundRaiseType) external view returns(address)
+
+### Special considerations / notes
+Function with modifiers like `withPerm(ADMIN)` or `withPerm(OPERATOR)` can be called by the delegates as well who have the `ADMIN & OPERATOR` permission assigned.
+
