@@ -33,4 +33,5 @@
 - [VestingEscrowWallet](https://github.com/PolymathNetwork/polymath-core/wiki/Vesting-Escrow-Wallet)
 - [CappedSTO](https://github.com/PolymathNetwork/polymath-core/wiki/Capped-STO)
 - [USDTieredSTO](https://github.com/PolymathNetwork/polymath-core/wiki/USDTiered-STO)
+- [AdvancedPLCRVotingCheckpoint](https://github.com/PolymathNetwork/polymath-core/wiki/Advanced-PLCR-Voting-Checkpoint)
 - [VotingCheckpointModules](https://github.com/PolymathNetwork/polymath-core/wiki/Voting-Checkpoint-Modules)
