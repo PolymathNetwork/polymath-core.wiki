@@ -35,3 +35,4 @@
 - [USDTieredSTO](https://github.com/PolymathNetwork/polymath-core/wiki/USDTiered-STO)
 - [AdvancedPLCRVotingCheckpoint](https://github.com/PolymathNetwork/polymath-core/wiki/Advanced-PLCR-Voting-Checkpoint)
 - [VotingCheckpointModules](https://github.com/PolymathNetwork/polymath-core/wiki/Voting-Checkpoint-Modules)
+- [Schedule Checkpoint](https://github.com/PolymathNetwork/polymath-core/wiki/Schedule-Checkpoint-(Automation))
