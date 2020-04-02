@@ -51,8 +51,9 @@ This function is used to add a template, without the given beneficiary address. 
 * `granularity of the token` should be the factor of `amountPerPeriod`.
 
 ### Removing template
-This function is used to remove templates and their respective names. 
+This function is used to remove templates and their respective names.    
 **Note:** Please take into consideration that the template can't be removed if at least one schedule already uses it.
+       
        /**
         * @notice Removes template with a given name
         * @param _name Name of the template that will be removed
